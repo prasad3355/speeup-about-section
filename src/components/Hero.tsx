@@ -9,10 +9,10 @@ export default function Hero() {
   return (
     <section className="relative w-full bg-[#102C21] text-[#F7F5EE] overflow-hidden pt-20">
       {/* Ambient background glows */}
-      <div className="absolute -top-32 -left-32 w-[600px] h-[600px] bg-[#C8F45A]/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-[480px] h-[480px] bg-[#8A5A36]/25 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute -top-32 -left-32 w-[600px] h-[600px] bg-[#C8F45A]/8 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-[480px] h-[480px] bg-[#8A5A36]/20 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 pt-10 sm:pt-14 pb-14 sm:pb-16 relative z-10">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 pt-10 sm:pt-14 pb-14 sm:pb-18 relative z-10">
         {/* Origin Pill */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-6">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#00160e] text-[#C8F45A] font-bold text-[11px] uppercase tracking-wider rounded">
@@ -24,15 +24,15 @@ export default function Hero() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left: Manifesto & Action */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Left Column: Manifesto & Action */}
           <motion.div
-            className="lg:col-span-6 space-y-6 sm:space-y-7"
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+            className="lg:col-span-6 space-y-6"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
           >
-            <h1 className="font-[Manrope] font-extrabold text-4xl sm:text-5xl lg:text-[56px] leading-[1.08] tracking-[-0.03em] text-[#F7F5EE]">
+            <h1 className="font-[Manrope] font-extrabold text-4xl sm:text-5xl lg:text-[54px] leading-[1.1] tracking-[-0.03em] text-[#F7F5EE]">
               Your neighbourhood store. <br className="hidden sm:inline" />
               <span className="text-[#C8F45A]">A tap away.</span>
             </h1>
@@ -41,46 +41,46 @@ export default function Hero() {
               Shop fresh morning harvest, regional pantry staples, and everyday essentials with Speeup. Hand-picked at our Khallikote pod, delivered straight to your door with measured, respectful velocity.
             </p>
 
-            {/* Actions Stack — App CTA leading directly to Play Store */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            {/* Action Stack */}
+            <div className="pt-2">
               <a
                 href="https://play.google.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-[#C8F45A] text-[#102C21] font-bold text-[14px] px-8 py-3.5 rounded shadow-md hover:bg-[#aeda40] transition-all active:translate-y-px"
+                className="inline-flex items-center justify-center gap-2.5 bg-[#C8F45A] text-[#102C21] font-bold text-[15px] px-8 py-3.5 rounded shadow-md hover:bg-[#aeda40] transition-all active:translate-y-px"
               >
                 <span className="material-symbols-outlined text-[20px]">download</span>
                 <span>Get the app</span>
               </a>
             </div>
 
-            {/* Factual Micro-Metrics Bar (No unverified claims) */}
+            {/* Clean Architectural Metrics Bar */}
             <div className="pt-4 grid grid-cols-3 gap-3 sm:gap-4 max-w-lg">
-              <div className="p-3.5 sm:p-4 bg-[#00160e] rounded border border-white/5">
-                <span className="font-[Manrope] font-bold text-lg sm:text-xl text-[#C8F45A] block">Rapid Drop</span>
-                <span className="text-[10px] sm:text-[11px] font-semibold text-[#ECEAE2]/60 uppercase tracking-wider block mt-1">Direct Pod Dispatch</span>
+              <div className="p-3.5 bg-[#00160e] rounded border border-white/5">
+                <span className="font-[Manrope] font-bold text-lg text-[#C8F45A] block">Rapid Drop</span>
+                <span className="text-[11px] font-semibold text-[#ECEAE2]/60 uppercase tracking-wider block mt-0.5">Pod Dispatch</span>
               </div>
-              <div className="p-3.5 sm:p-4 bg-[#00160e] rounded border border-white/5">
-                <span className="font-[Manrope] font-bold text-lg sm:text-xl text-[#F7F5EE] block">Fresh Daily</span>
-                <span className="text-[10px] sm:text-[11px] font-semibold text-[#ECEAE2]/60 uppercase tracking-wider block mt-1">Handpicked Harvest</span>
+              <div className="p-3.5 bg-[#00160e] rounded border border-white/5">
+                <span className="font-[Manrope] font-bold text-lg text-[#F7F5EE] block">Fresh Daily</span>
+                <span className="text-[11px] font-semibold text-[#ECEAE2]/60 uppercase tracking-wider block mt-0.5">Farm Harvest</span>
               </div>
-              <div className="p-3.5 sm:p-4 bg-[#00160e] rounded border border-white/5">
-                <span className="font-[Manrope] font-bold text-lg sm:text-xl text-[#C8F45A] block">Pod 01</span>
-                <span className="text-[10px] sm:text-[11px] font-semibold text-[#ECEAE2]/60 uppercase tracking-wider block mt-1">Khallikote Central</span>
+              <div className="p-3.5 bg-[#00160e] rounded border border-white/5">
+                <span className="font-[Manrope] font-bold text-lg text-[#C8F45A] block">Pod 01</span>
+                <span className="text-[11px] font-semibold text-[#ECEAE2]/60 uppercase tracking-wider block mt-0.5">Khallikote Central</span>
               </div>
             </div>
           </motion.div>
 
-          {/* Right: Artisanal Composition */}
+          {/* Right Column: Harmonious Artisanal Composition */}
           <motion.div
             className="lg:col-span-6 relative mt-4 lg:mt-0 flex justify-center"
-            initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.1, ease: 'easeOut' }}
           >
-            {/* Decorative continuous SVG route trail */}
+            {/* SVG route line */}
             <svg
-              className="absolute -top-10 -right-4 w-72 h-96 pointer-events-none text-[#C8F45A]/25 z-0 hidden sm:block"
+              className="absolute -top-8 -right-4 w-64 h-80 pointer-events-none text-[#C8F45A]/20 z-0 hidden sm:block"
               fill="none"
               viewBox="0 0 300 400"
             >
@@ -92,59 +92,56 @@ export default function Hero() {
               />
             </svg>
 
-            <div className="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-0 w-full max-w-xl">
+            <div className="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-0 w-full max-w-lg">
               {/* Phone Mockup Card */}
-              <div className="w-full sm:w-[280px] bg-[#00160e] text-[#F7F5EE] p-3 rounded-2xl shadow-2xl flex-shrink-0 border border-white/10">
-                <div className="bg-[#F7F5EE] text-[#102C21] rounded-xl p-3 space-y-3 overflow-hidden">
-                  {/* Phone Header */}
+              <div className="w-full sm:w-[260px] bg-[#00160e] text-[#F7F5EE] p-3 rounded-2xl shadow-xl shrink-0 border border-white/10">
+                <div className="bg-[#F7F5EE] text-[#102C21] rounded-xl p-3 space-y-2.5 overflow-hidden">
                   <div className="flex items-center justify-between pb-1">
                     <div className="flex items-center gap-1.5">
-                      <span className="material-symbols-outlined text-[#8A5A36] text-[18px]">location_on</span>
+                      <span className="material-symbols-outlined text-[#8A5A36] text-[17px]">location_on</span>
                       <span className="text-[11px] font-bold text-[#102C21]">Khallikote Hub • 18m</span>
                     </div>
                     <span className="w-2 h-2 rounded-full bg-[#C8F45A]"></span>
                   </div>
 
-                  {/* Product Display in Phone Mockup */}
-                  <div className="w-full h-44 rounded overflow-hidden bg-[#ECEAE2] relative">
+                  {/* Reserved stable container */}
+                  <div className="w-full h-40 aspect-[16/10] rounded-lg overflow-hidden bg-[#ECEAE2] relative">
                     <img
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-center"
                       alt="Ganjam Country Tomatoes"
                       src={tomatoImg}
                       loading="eager"
                     />
-                    <div className="absolute bottom-2 left-2 bg-[#102C21] text-[#C8F45A] text-[10px] font-bold px-2 py-0.5 rounded">
-                      Ganjam Country Tomatoes
+                    <div className="absolute bottom-2 left-2 bg-[#102C21]/90 backdrop-blur-xs text-[#C8F45A] text-[10px] font-bold px-2 py-0.5 rounded">
+                      Ganjam Tomatoes
                     </div>
                   </div>
 
-                  <div className="space-y-0.5">
-                    <div className="flex items-baseline justify-between">
-                      <span className="font-[Manrope] font-bold text-xl text-[#102C21]">₹34</span>
-                      <span className="text-[12px] text-gray-500 line-through">₹45</span>
+                  <div className="flex items-baseline justify-between pt-0.5">
+                    <div>
+                      <span className="font-[Manrope] font-bold text-lg text-[#102C21]">₹34</span>
+                      <span className="text-[11px] text-gray-500 ml-1.5">/ 500g</span>
                     </div>
-                    <p className="text-[11px] text-gray-600">500g • Harvested Today 06:30 AM</p>
+                    <span className="text-[10px] text-gray-500">Morning Pick</span>
                   </div>
 
-                  <div className="pt-1">
-                    <div className="w-full bg-[#C8F45A] text-[#102C21] text-[11px] py-2 rounded flex items-center justify-center gap-1 font-bold">
-                      <span>ADDED TO BASKET</span>
-                      <span className="material-symbols-outlined text-[15px]">check</span>
-                    </div>
+                  <div className="w-full bg-[#C8F45A] text-[#102C21] text-[11px] py-2 rounded flex items-center justify-center gap-1 font-bold">
+                    <span>ADDED TO BASKET</span>
+                    <span className="material-symbols-outlined text-[15px]">check</span>
                   </div>
                 </div>
               </div>
 
-              {/* Kraft Grocery Tote Photo Container */}
-              <div className="w-full sm:w-[310px] bg-[#F7F5EE] text-[#102C21] p-4 rounded-2xl shadow-xl sm:-ml-8 sm:mt-12 z-20 border border-[#102C21]/10">
-                <div className="w-full h-56 rounded-xl overflow-hidden bg-[#ECEAE2] relative mb-3">
+              {/* Kraft Grocery Tote Bundle Card */}
+              <div className="w-full sm:w-[290px] bg-[#F7F5EE] text-[#102C21] p-4 rounded-2xl shadow-xl sm:-ml-6 sm:mt-10 z-20 border border-[#102C21]/10 shrink-0">
+                <div className="w-full h-48 aspect-[4/3] rounded-xl overflow-hidden bg-[#ECEAE2] relative mb-3">
                   <img
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-center"
                     alt="Rustic brown kraft paper grocery tote bag"
                     src={kraftBagImg}
                     loading="eager"
                   />
-                  <div className="absolute top-2 right-2 bg-[#8A5A36] text-[#F7F5EE] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded">
+                  <div className="absolute top-2 right-2 bg-[#8A5A36] text-[#F7F5EE] text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded">
                     Eco-Kraft Pack
                   </div>
                 </div>
@@ -152,7 +149,7 @@ export default function Hero() {
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[#8A5A36] block">
                     Zero Plastic Single-Use
                   </span>
-                  <p className="font-[Manrope] font-bold text-[17px] text-[#102C21]">Curated Pantry Bundle</p>
+                  <p className="font-[Manrope] font-bold text-[16px] text-[#102C21]">Curated Pantry Bundle</p>
                   <p className="text-[12px] text-gray-600 leading-snug">
                     Hand-inspected heirloom staples packed in breathable unbleached kraft envelopes.
                   </p>

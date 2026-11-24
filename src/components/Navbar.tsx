@@ -4,7 +4,6 @@ const navLinks = [
   { label: 'How It Works', href: '#how-it-works' },
   { label: 'Our Story', href: '#our-story' },
   { label: 'Team', href: '#team' },
-  { label: 'Web Store', href: '#showcase' },
 ]
 
 export default function Navbar() {
