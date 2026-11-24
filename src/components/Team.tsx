@@ -22,9 +22,9 @@ const leaders: LeadershipMember[] = [
     name: 'Chandan Sahu',
     role: 'Founder & CEO',
     badge: 'Founder & CEO',
-    bio: "Architect of Odisha's first rural quick-commerce network. Oversees strategic partnerships and direct farmer linkages across Ganjam.",
+    bio: "Co-founder leading Speeup's rural quick-commerce network. Oversees strategic partnerships and direct farmer linkages across Ganjam.",
     img: '/assets/images/team/founder.png',
-    imgPosition: 'object-[center_20%]',
+    imgPosition: 'object-[center_15%]',
   },
   {
     name: 'Prasad Swain',
@@ -32,7 +32,7 @@ const leaders: LeadershipMember[] = [
     badge: 'Chief Technology Officer',
     bio: 'Directs our proprietary inventory indexing and route routing systems. Engineered the zero-lag Android client for 3G conditions.',
     img: '/assets/images/team/cto.jpg',
-    imgPosition: 'object-[center_15%]',
+    imgPosition: 'object-[center_18%]',
   },
 ]
 
@@ -54,7 +54,7 @@ const groundTeam: TeamMember[] = [
   {
     name: 'British Pradhan',
     role: 'Inventory Management',
-    bio: 'Guarantees 100% SKU availability and fresh stock rotation daily.',
+    bio: 'Manages SKU availability, stock rotation, and daily fresh inventory handling.',
     img: '/assets/images/team/inventry-manager.png',
     imgPosition: 'object-[center_20%]',
   },
@@ -86,7 +86,7 @@ export default function Team() {
           </p>
         </div>
 
-        {/* Featured Leadership Row (2 Large Portrait Cards) */}
+        {/* Featured Leadership Row (2 Large 4:5 Portrait Cards) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {leaders.map((leader, index) => (
             <motion.div
@@ -97,8 +97,8 @@ export default function Team() {
               transition={{ duration: 0.6, delay: index * 0.15 }}
               className="bg-white rounded-2xl overflow-hidden shadow-sm border border-black/5 flex flex-col group"
             >
-              {/* Large Portrait - approx 380px to 440px on laptop, aspect ratio near 4:5 */}
-              <div className="w-full h-[360px] sm:h-[400px] lg:h-[430px] overflow-hidden bg-[#ECEAE2] relative">
+              {/* Large Portrait - approx 380px to 440px on laptop, aspect ratio close to 4:5 */}
+              <div className="w-full h-[360px] sm:h-[400px] lg:h-[440px] overflow-hidden bg-[#ECEAE2] relative">
                 <img
                   src={leader.img}
                   alt={leader.name}

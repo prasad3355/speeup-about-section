@@ -21,24 +21,24 @@ const steps: DeliveryStep[] = [
   {
     num: '01',
     stage: 'Instant Confirmation',
-    time: '≤ 60s processing',
+    time: 'Fast processing',
     icon: 'touch_app',
     title: 'Browse & One-Tap Order',
     subtitle: 'Khallikote Main Server Node',
     metricLabel: 'Elapsed Time',
-    metricVal: '≤ 60 seconds',
-    desc: 'Designed with intuitive Odia and English vernacular tags. Customers add fresh essentials without heavy digital bloat, completing orders in under a minute with real-time stock sync.',
+    metricVal: 'Instant Sync',
+    desc: 'Designed with intuitive Odia and English vernacular tags. Customers add fresh essentials without heavy digital bloat, completing orders quickly with real-time inventory updates.',
   },
   {
     num: '02',
-    stage: '4-Min Pack Window',
+    stage: 'Quick Pack Window',
     time: 'Automated Shelving',
     icon: 'inventory_2',
     title: 'Smart Dark Store Pod Fulfillment',
     subtitle: 'Khallikote Mini-Pod Rack 04',
     metricLabel: 'Packing Window',
-    metricVal: '4 Minutes Max',
-    desc: 'Our micro-pod in Khallikote operates with zoned temperature storage for local dairy and crisp veggies. Pickers use handheld scanners to bag items into unbleached kraft carriers within 240 seconds.',
+    metricVal: 'Direct From Racks',
+    desc: 'Our micro-pod in Khallikote operates with zoned temperature storage for local dairy and crisp veggies. Pickers use handheld scanners to pack items into unbleached kraft carriers efficiently.',
   },
   {
     num: '03',
@@ -54,13 +54,13 @@ const steps: DeliveryStep[] = [
   {
     num: '04',
     stage: 'Measured Velocity',
-    time: 'Guaranteed Fresh',
+    time: 'Freshness Checked',
     icon: 'verified',
     title: 'Smile Delivered at Your Doorstep',
     subtitle: 'UPI QR or Cash Finalized',
-    metricLabel: 'Drop Assurance',
-    metricVal: '100% Fresh',
-    desc: 'Fresh produce arrives cool and undamaged. Inspect your goods immediately. Pay securely via instant UPI QR or paper rupee notes, with our 100% zero-hassle fresh replacement promise.',
+    metricLabel: 'Drop Care',
+    metricVal: 'Fresh & Inspected',
+    desc: 'Fresh produce arrives cool and undamaged. Inspect your goods immediately. Pay securely via instant UPI QR or paper rupee notes, with full support from our local Khallikote team.',
   },
 ]
 
@@ -115,7 +115,7 @@ export default function DeliveryJourney() {
             Execution Architecture
           </span>
           <h2 className="font-[Manrope] font-bold text-3xl sm:text-4xl lg:text-[40px] text-[#F7F5EE] tracking-tight leading-tight">
-            Hyperlocal Precision — How 30-Min Delivery Works
+            Hyperlocal Precision — How Local Delivery Works
           </h2>
           <p className="text-[15px] sm:text-[17px] text-[#ECEAE2]/80 leading-relaxed">
             Engineered specifically for semi-urban density, unpaved rural arterial routes, and zero-compromise product freshness.

@@ -20,12 +20,12 @@ export default function Hero() {
             Origin: Khallikote, Ganjam
           </span>
           <span className="text-[#a4c0b2] font-semibold text-[11px] uppercase tracking-wider">
-            Odisha's First Hyperlocal Node
+            Khallikote Hyperlocal Node
           </span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left: Manifesto & CTAs */}
+          {/* Left: Manifesto & Action */}
           <motion.div
             className="lg:col-span-6 space-y-6 sm:space-y-7"
             initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
@@ -41,35 +41,28 @@ export default function Hero() {
               Shop fresh morning harvest, regional pantry staples, and everyday essentials with Speeup. Hand-picked at our Khallikote pod, delivered straight to your door with measured, respectful velocity.
             </p>
 
-            {/* Actions Stack */}
+            {/* Actions Stack — App CTA leading directly to Play Store */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href="https://play.google.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-[#C8F45A] text-[#102C21] font-bold text-[14px] px-7 py-3.5 rounded shadow-md hover:bg-[#aeda40] transition-all active:translate-y-px"
+                className="inline-flex items-center justify-center gap-2 bg-[#C8F45A] text-[#102C21] font-bold text-[14px] px-8 py-3.5 rounded shadow-md hover:bg-[#aeda40] transition-all active:translate-y-px"
               >
                 <span className="material-symbols-outlined text-[20px]">download</span>
                 <span>Get the app</span>
               </a>
-              <a
-                href="#showcase"
-                className="inline-flex items-center justify-center gap-2 bg-[#00160e] text-[#F7F5EE] border border-white/10 font-semibold text-[14px] px-6 py-3.5 rounded hover:bg-white/10 transition-all active:translate-y-px"
-              >
-                <span className="material-symbols-outlined text-[20px]">language</span>
-                <span>Shop on web</span>
-              </a>
             </div>
 
-            {/* Micro-Metrics Bar */}
+            {/* Factual Micro-Metrics Bar (No unverified claims) */}
             <div className="pt-4 grid grid-cols-3 gap-3 sm:gap-4 max-w-lg">
               <div className="p-3.5 sm:p-4 bg-[#00160e] rounded border border-white/5">
-                <span className="font-[Manrope] font-bold text-lg sm:text-xl text-[#C8F45A] block">≤30m</span>
-                <span className="text-[10px] sm:text-[11px] font-semibold text-[#ECEAE2]/60 uppercase tracking-wider block mt-1">Guaranteed Drop</span>
+                <span className="font-[Manrope] font-bold text-lg sm:text-xl text-[#C8F45A] block">Rapid Drop</span>
+                <span className="text-[10px] sm:text-[11px] font-semibold text-[#ECEAE2]/60 uppercase tracking-wider block mt-1">Direct Pod Dispatch</span>
               </div>
               <div className="p-3.5 sm:p-4 bg-[#00160e] rounded border border-white/5">
-                <span className="font-[Manrope] font-bold text-lg sm:text-xl text-[#F7F5EE] block">1,000+</span>
-                <span className="text-[10px] sm:text-[11px] font-semibold text-[#ECEAE2]/60 uppercase tracking-wider block mt-1">Happy Families</span>
+                <span className="font-[Manrope] font-bold text-lg sm:text-xl text-[#F7F5EE] block">Fresh Daily</span>
+                <span className="text-[10px] sm:text-[11px] font-semibold text-[#ECEAE2]/60 uppercase tracking-wider block mt-1">Handpicked Harvest</span>
               </div>
               <div className="p-3.5 sm:p-4 bg-[#00160e] rounded border border-white/5">
                 <span className="font-[Manrope] font-bold text-lg sm:text-xl text-[#C8F45A] block">Pod 01</span>

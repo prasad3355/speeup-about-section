@@ -18,7 +18,7 @@ export default function Footer() {
             </div>
             <div className="pt-2">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#C8F45A] bg-[#00160e] px-3 py-1 rounded inline-block border border-white/5">
-                Odisha's Hyperlocal Node
+                Khallikote Hyperlocal Node
               </span>
             </div>
           </div>

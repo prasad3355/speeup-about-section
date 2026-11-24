@@ -14,7 +14,7 @@ export default function CTA() {
                 Ready to Experience Hyperlocal Speed in Khallikote?
               </h2>
               <p className="text-[15px] sm:text-[17px] text-[#ECEAE2]/80 max-w-xl leading-relaxed">
-                Download the app today for 30-minute delivery of farm produce, household essentials, and authentic regional staples.
+                Download the app today for prompt delivery of farm produce, household essentials, and authentic regional staples.
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <a

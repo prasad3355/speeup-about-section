@@ -17,8 +17,8 @@ const stories = [
   {
     num: '02',
     label: 'The WhatsApp Experiment',
-    title: 'First 100 Loyal Homes',
-    desc: 'Within 30 days of our basic messaging test, 100 Khallikote households made Speeup their morning pantry routine without spending a rupee on ads.',
+    title: 'Early Community Adoption',
+    desc: 'Within 30 days of our basic messaging test, local Khallikote households made Speeup their morning pantry routine without ad spend.',
     location: 'Khallikote Pilot Hub',
     img: whatsappImg,
     alt: 'Handwritten order logs and smartphone showing vernacular delivery messages',
@@ -107,7 +107,7 @@ export default function OurStory() {
           ))}
         </div>
 
-        {/* Verified Ground Impact Bar */}
+        {/* Ground Impact Bar */}
         <div className="bg-[#102C21] text-[#F7F5EE] rounded-2xl p-8 sm:p-10 shadow-lg border border-white/5">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-center">
             <div className="space-y-1">
@@ -129,9 +129,9 @@ export default function OurStory() {
               </span>
             </div>
             <div className="space-y-1">
-              <span className="font-[Manrope] font-extrabold text-4xl sm:text-5xl text-[#F7F5EE] block">≤30m</span>
+              <span className="font-[Manrope] font-extrabold text-4xl sm:text-5xl text-[#F7F5EE] block">Rapid</span>
               <span className="text-[11px] sm:text-[12px] font-semibold text-[#ECEAE2]/70 uppercase tracking-wider block">
-                Average Turnaround Time
+                Direct Dispatch Window
               </span>
             </div>
           </div>
