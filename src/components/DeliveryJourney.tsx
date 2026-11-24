@@ -5,11 +5,23 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const steps = [
+interface DeliveryStep {
+  num: string
+  stage: string
+  time: string
+  icon: string
+  title: string
+  subtitle: string
+  metricLabel: string
+  metricVal: string
+  desc: string
+}
+
+const steps: DeliveryStep[] = [
   {
     num: '01',
     stage: 'Instant Confirmation',
-    time: '≤ 60 seconds',
+    time: '≤ 60s processing',
     icon: 'touch_app',
     title: 'Browse & One-Tap Order',
     subtitle: 'Khallikote Main Server Node',
@@ -24,7 +36,7 @@ const steps = [
     icon: 'inventory_2',
     title: 'Smart Dark Store Pod Fulfillment',
     subtitle: 'Khallikote Mini-Pod Rack 04',
-    metricLabel: 'Packing SLA',
+    metricLabel: 'Packing Window',
     metricVal: '4 Minutes Max',
     desc: 'Our micro-pod in Khallikote operates with zoned temperature storage for local dairy and crisp veggies. Pickers use handheld scanners to bag items into unbleached kraft carriers within 240 seconds.',
   },
@@ -35,7 +47,7 @@ const steps = [
     icon: 'two_wheeler',
     title: 'Lightning Last-Mile Rider Dispatch',
     subtitle: 'Navigating High School Lane',
-    metricLabel: 'Last-Mile Radius',
+    metricLabel: 'Transit Radius',
     metricVal: '1.8 km to ward',
     desc: 'Local delivery champions who understand Khallikote\'s specific lanes, temple landmarks, and rural approach roads take over. No wandering, no endless verification phone calls.',
   },
@@ -56,8 +68,7 @@ export default function DeliveryJourney() {
   const [activeStep, setActiveStep] = useState(0)
   const shouldReduceMotion = useReducedMotion()
   const sectionRef = useRef<HTMLElement>(null)
-  const stickyRef = useRef<HTMLDivElement>(null)
-  const cardsRef = useRef<HTMLDivElement[]>([])
+  const cardsRef = useRef<(HTMLDivElement | null)[]>([])
 
   useEffect(() => {
     if (shouldReduceMotion || !sectionRef.current) return
@@ -70,8 +81,8 @@ export default function DeliveryJourney() {
         if (!card) return
         ScrollTrigger.create({
           trigger: card,
-          start: 'top center',
-          end: 'bottom center',
+          start: 'top 60%',
+          end: 'bottom 60%',
           onEnter: () => setActiveStep(i),
           onEnterBack: () => setActiveStep(i),
         })
@@ -83,73 +94,84 @@ export default function DeliveryJourney() {
 
   const step = steps[activeStep]
 
+  const handleStepClick = (index: number) => {
+    setActiveStep(index)
+    const targetCard = cardsRef.current[index]
+    if (targetCard) {
+      targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }
+  }
+
   return (
     <section
       ref={sectionRef}
       id="how-it-works"
-      className="w-full bg-[#102C21] text-[#F7F5EE] py-20 relative overflow-hidden"
+      className="w-full bg-[#102C21] text-[#F7F5EE] py-16 sm:py-20 relative overflow-hidden scroll-mt-20"
     >
-      <div className="max-w-[1440px] mx-auto px-5 md:px-10 space-y-14">
-        {/* Header */}
-        <div className="max-w-2xl">
-          <span className="text-[11px] font-black uppercase tracking-widest text-[#C8F45A] block mb-2">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 space-y-12">
+        {/* Section Header */}
+        <div className="max-w-2xl space-y-2">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#C8F45A] block">
             Execution Architecture
           </span>
-          <h2 className="font-[Manrope] font-black text-4xl sm:text-5xl text-[#F7F5EE] leading-[1.1] tracking-[-0.025em] mb-3">
-            Hyperlocal Precision —<br className="hidden sm:block" /> How 30-Min Delivery Works
+          <h2 className="font-[Manrope] font-bold text-3xl sm:text-4xl lg:text-[40px] text-[#F7F5EE] tracking-tight leading-tight">
+            Hyperlocal Precision — How 30-Min Delivery Works
           </h2>
-          <p className="text-[16px] text-[#ECEAE2]/60 leading-relaxed">
+          <p className="text-[15px] sm:text-[17px] text-[#ECEAE2]/80 leading-relaxed">
             Engineered specifically for semi-urban density, unpaved rural arterial routes, and zero-compromise product freshness.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left: Sticky status panel */}
-          <div ref={stickyRef} className="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
-            <div className="bg-[#0a1f17] rounded-2xl p-6 shadow-xl border border-[#F7F5EE]/5">
-              <div className="flex items-center justify-between pb-4">
+        {/* Split Interactive Stage Sequence */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left Sticky Terminal / Radar Status */}
+          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
+            <div className="bg-[#00160e] rounded-xl p-5 sm:p-6 shadow-xl border border-white/10">
+              <div className="flex items-center justify-between pb-3">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#C8F45A] animate-pulse"></span>
-                  <span className="text-[11px] font-black uppercase tracking-widest text-[#C8F45A]">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#C8F45A]">
                     Fulfillment Radar Active
                   </span>
                 </div>
-                <span className="bg-[#F7F5EE]/5 text-[#ECEAE2]/60 text-[11px] font-bold px-2 py-0.5 rounded">
-                  Stage {String(activeStep + 1).padStart(2, '0')} / 04
+                <span className="bg-[#102C21] text-[#F7F5EE] text-[11px] font-semibold px-2.5 py-0.5 rounded">
+                  Stage {step.num} / 04
                 </span>
               </div>
 
-              {/* Status graphic */}
-              <div className="w-full h-56 rounded-xl bg-[#102C21] p-4 flex flex-col justify-between border border-[#F7F5EE]/5">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-[#ECEAE2]/40 uppercase">{step.metricLabel}</span>
-                  <span className="font-[Manrope] font-black text-lg text-[#C8F45A]">{step.metricVal}</span>
+              {/* Dynamic Status Graphic */}
+              <div className="w-full h-56 rounded bg-[#102C21] p-4 flex flex-col justify-between relative overflow-hidden border border-white/5">
+                <div className="flex items-center justify-between z-10">
+                  <span className="text-[11px] text-[#ECEAE2]/70 uppercase">{step.metricLabel}</span>
+                  <span className="font-[Manrope] font-bold text-lg text-[#C8F45A]">{step.metricVal}</span>
                 </div>
-                <div className="flex items-center justify-center my-auto">
-                  <div className="text-center space-y-2">
-                    <div className="w-16 h-16 rounded-full bg-[#0a1f17] flex items-center justify-center mx-auto text-[#C8F45A] border border-[#C8F45A]/20">
-                      <span className="material-symbols-outlined text-[30px]">{step.icon}</span>
+
+                <div className="flex items-center justify-center my-auto z-10 text-center space-y-1.5">
+                  <div>
+                    <div className="w-14 h-14 rounded-full bg-[#00160e] flex items-center justify-center mx-auto text-[#C8F45A] shadow-md border border-[#C8F45A]/20 mb-2">
+                      <span className="material-symbols-outlined text-[28px]">{step.icon}</span>
                     </div>
-                    <span className="font-[Manrope] font-bold text-[14px] text-[#F7F5EE] block">{step.title}</span>
-                    <span className="text-[11px] text-[#ECEAE2]/40 block">{step.subtitle}</span>
+                    <span className="font-[Manrope] font-bold text-[15px] text-[#F7F5EE] block">{step.title}</span>
+                    <span className="text-[12px] text-[#ECEAE2]/70 block">{step.subtitle}</span>
                   </div>
                 </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#ECEAE2]/30">POD LOCATION</span>
-                  <span className="text-[10px] font-bold tracking-wider text-[#C8F45A]">GANJAM CENTRAL</span>
+
+                <div className="flex items-center justify-between z-10 text-[10px] uppercase tracking-wider">
+                  <span className="text-[#ECEAE2]/60">POD LOCATION</span>
+                  <span className="text-[#C8F45A] font-bold">GANJAM CENTRAL</span>
                 </div>
               </div>
 
-              {/* Step buttons */}
-              <div className="pt-4 grid grid-cols-4 gap-2">
-                {steps.map((s, i) => (
+              {/* Step Trigger Buttons */}
+              <div className="pt-3 grid grid-cols-4 gap-2">
+                {steps.map((s, index) => (
                   <button
-                    key={i}
-                    onClick={() => setActiveStep(i)}
-                    className={`py-2 text-[13px] font-black rounded-lg transition-all ${
-                      activeStep === i
-                        ? 'bg-[#C8F45A] text-[#102C21]'
-                        : 'bg-[#F7F5EE]/5 text-[#ECEAE2]/40 hover:text-[#F7F5EE]'
+                    key={s.num}
+                    onClick={() => handleStepClick(index)}
+                    className={`py-2 text-[12px] font-bold rounded transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8F45A] ${
+                      activeStep === index
+                        ? 'bg-[#C8F45A] text-[#102C21] shadow-sm'
+                        : 'bg-[#102C21] text-[#ECEAE2]/70 hover:text-[#F7F5EE] hover:bg-white/5'
                     }`}
                   >
                     {s.num}
@@ -159,40 +181,44 @@ export default function DeliveryJourney() {
             </div>
           </div>
 
-          {/* Right: Scrolling step cards */}
-          <div className="lg:col-span-7 space-y-5 relative pl-6 lg:pl-10">
-            {/* Spine line */}
-            <div className="absolute left-0 top-6 bottom-6 w-0.5 bg-[#F7F5EE]/10" />
+          {/* Right Scrolling Cards with Step Trail */}
+          <div className="lg:col-span-7 space-y-4 relative pl-5 sm:pl-7">
+            {/* Route spine line */}
+            <div className="absolute left-1.5 top-5 bottom-5 w-0.5 bg-white/10"></div>
 
-            {steps.map((s, i) => (
+            {steps.map((s, index) => (
               <div
-                key={i}
-                ref={(el) => { if (el) cardsRef.current[i] = el }}
-                onClick={() => setActiveStep(i)}
-                className={`p-6 rounded-2xl relative transition-all duration-400 cursor-pointer ${
-                  activeStep === i
-                    ? 'bg-[#0a1f17] border border-[#C8F45A]/20 shadow-lg shadow-[#C8F45A]/5'
-                    : 'bg-[#F7F5EE]/3 border border-[#F7F5EE]/5 hover:bg-[#F7F5EE]/5'
+                key={s.num}
+                ref={(el) => { cardsRef.current[index] = el }}
+                onClick={() => setActiveStep(index)}
+                className={`p-5 sm:p-6 rounded-xl relative transition-all duration-300 cursor-pointer border ${
+                  activeStep === index
+                    ? 'bg-[#00160e] border-[#C8F45A]/30 shadow-lg'
+                    : 'bg-[#00160e]/50 border-white/5 hover:bg-[#00160e]/80'
                 }`}
               >
-                {/* Timeline dot */}
+                {/* Dot marker */}
                 <div
-                  className={`absolute -left-[25px] top-6 w-3 h-3 rounded-full border-2 transition-all ${
-                    activeStep === i
-                      ? 'bg-[#C8F45A] border-[#C8F45A]'
-                      : 'bg-transparent border-[#F7F5EE]/20'
+                  className={`absolute -left-[20px] top-6 w-3 h-3 rounded-full border-2 transition-all duration-300 ${
+                    activeStep === index
+                      ? 'bg-[#C8F45A] border-[#C8F45A] shadow-[0_0_8px_#C8F45A]'
+                      : 'bg-[#102C21] border-white/20'
                   }`}
-                />
-                <div className="flex items-center justify-between mb-2">
-                  <span className={`text-[11px] font-black uppercase tracking-widest ${
-                    activeStep === i ? 'text-[#C8F45A]' : 'text-[#ECEAE2]/30'
-                  }`}>
+                ></div>
+
+                <div className="flex items-center justify-between mb-1">
+                  <span
+                    className={`text-[11px] uppercase tracking-wider font-bold ${
+                      activeStep === index ? 'text-[#C8F45A]' : 'text-[#ECEAE2]/60'
+                    }`}
+                  >
                     Stage {s.num} • {s.stage}
                   </span>
-                  <span className="text-[11px] text-[#ECEAE2]/30">{s.time}</span>
+                  <span className="text-[11px] text-[#ECEAE2]/60">{s.time}</span>
                 </div>
-                <h3 className="font-[Manrope] font-bold text-xl text-[#F7F5EE] mb-2">{s.title}</h3>
-                <p className="text-[14px] text-[#ECEAE2]/50 leading-relaxed">{s.desc}</p>
+
+                <h3 className="font-[Manrope] font-bold text-lg sm:text-xl text-[#F7F5EE] mt-1">{s.title}</h3>
+                <p className="text-[13px] sm:text-[14px] text-[#ECEAE2]/80 mt-2 leading-relaxed">{s.desc}</p>
               </div>
             ))}
           </div>
