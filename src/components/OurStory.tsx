@@ -82,12 +82,21 @@ export default function OurStory() {
               className="bg-white rounded-xl p-5 space-y-4 shadow-sm border border-black/5 flex flex-col justify-between"
             >
               <div className="space-y-3">
-                <div className="w-full h-52 rounded-lg overflow-hidden bg-[#ECEAE2]">
-                  <img
-                    className="w-full h-full object-cover"
+                {/* Image frame with soft mask & gentle scale reveal */}
+                <div className="w-full h-52 rounded-lg overflow-hidden bg-[#ECEAE2] relative">
+                  <motion.img
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-104"
                     alt={story.alt}
                     src={story.img}
                     loading="lazy"
+                    initial={shouldReduceMotion ? false : { opacity: 0, scale: 1.04 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true, margin: '-40px' }}
+                    transition={{
+                      duration: 0.65,
+                      delay: index * 0.12,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
                   />
                 </div>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#8A5A36] block">

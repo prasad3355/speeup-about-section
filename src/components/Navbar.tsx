@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 
 const navLinks = [
   { label: 'How It Works', href: '#how-it-works' },
@@ -75,31 +76,39 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile dropdown menu */}
-      {menuOpen && (
-        <div className="lg:hidden bg-[#102C21] border-t border-[#C8F45A]/15 px-6 py-5 space-y-4 shadow-xl">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMenuOpen(false)}
-              className="block text-[15px] font-medium text-[#ECEAE2] hover:text-[#C8F45A] py-1.5 transition-colors border-b border-white/5"
-            >
-              {link.label}
-            </a>
-          ))}
-          <a
-            href="https://play.google.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMenuOpen(false)}
-            className="flex items-center justify-center gap-2 bg-[#C8F45A] text-[#102C21] font-bold text-[14px] px-5 py-3 rounded w-full shadow-md mt-2"
+      {/* Mobile dropdown menu with smooth slide and fade */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:hidden bg-[#102C21] border-t border-[#C8F45A]/15 px-6 py-5 space-y-4 shadow-xl overflow-hidden"
           >
-            <span className="material-symbols-outlined text-[18px]">download</span>
-            <span>Get the app</span>
-          </a>
-        </div>
-      )}
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="block text-[15px] font-medium text-[#ECEAE2] hover:text-[#C8F45A] py-1.5 transition-colors border-b border-white/5"
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href="https://play.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center justify-center gap-2 bg-[#C8F45A] text-[#102C21] font-bold text-[14px] px-5 py-3 rounded w-full shadow-md mt-2"
+            >
+              <span className="material-symbols-outlined text-[18px]">download</span>
+              <span>Get the app</span>
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   )
 }

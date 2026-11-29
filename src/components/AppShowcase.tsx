@@ -7,7 +7,44 @@ type PlatformTab = 'phone' | 'web'
 
 export default function AppShowcase() {
   const [activeTab, setActiveTab] = useState<PlatformTab>('phone')
+  const [direction, setDirection] = useState(1)
   const shouldReduceMotion = useReducedMotion()
+
+  const handleTabChange = (tab: PlatformTab) => {
+    if (tab === activeTab) return
+    setDirection(tab === 'web' ? 1 : -1)
+    setActiveTab(tab)
+  }
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault()
+      handleTabChange('web')
+      document.getElementById('tab-web')?.focus()
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      handleTabChange('phone')
+      document.getElementById('tab-phone')?.focus()
+    }
+  }
+
+  const slideVariants = {
+    enter: (dir: number) => ({
+      opacity: 0,
+      x: shouldReduceMotion ? 0 : dir > 0 ? 16 : -16,
+      filter: shouldReduceMotion ? 'none' : 'blur(2px)',
+    }),
+    center: {
+      opacity: 1,
+      x: 0,
+      filter: 'none',
+    },
+    exit: (dir: number) => ({
+      opacity: 0,
+      x: shouldReduceMotion ? 0 : dir < 0 ? 16 : -16,
+      filter: shouldReduceMotion ? 'none' : 'blur(2px)',
+    }),
+  }
 
   return (
     <section id="showcase" className="w-full bg-[#F7F5EE] py-20 sm:py-28 scroll-mt-20">
@@ -26,10 +63,10 @@ export default function AppShowcase() {
             </p>
           </div>
 
-          {/* Device Platform Switcher — comfortable tap targets */}
+          {/* Device Platform Switcher — comfortable tap targets with sliding indicator */}
           <div
             aria-label="Device Platform Switcher"
-            className="inline-flex p-1.5 bg-[#ECEAE2] rounded-xl self-start md:self-auto border border-black/8 shadow-xs"
+            className="relative inline-flex p-1.5 bg-[#ECEAE2] rounded-xl self-start md:self-auto border border-black/8 shadow-xs"
             role="tablist"
           >
             <button
@@ -37,13 +74,22 @@ export default function AppShowcase() {
               role="tab"
               aria-selected={activeTab === 'phone'}
               aria-controls="view-phone"
-              onClick={() => setActiveTab('phone')}
-              className={`px-6 py-3 font-bold text-[14px] rounded-lg transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#102C21] ${
+              tabIndex={activeTab === 'phone' ? 0 : -1}
+              onClick={() => handleTabChange('phone')}
+              onKeyDown={handleKeyDown}
+              className={`relative z-10 px-6 py-3 font-bold text-[14px] rounded-lg transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#102C21] ${
                 activeTab === 'phone'
-                  ? 'bg-[#102C21] text-[#F7F5EE] shadow-sm'
+                  ? 'text-[#F7F5EE]'
                   : 'text-[#424844] hover:text-[#102C21]'
               }`}
             >
+              {activeTab === 'phone' && (
+                <motion.div
+                  layoutId="activeTabIndicator"
+                  className="absolute inset-0 bg-[#102C21] rounded-lg shadow-sm -z-10"
+                  transition={{ type: 'spring', stiffness: 500, damping: 35 }}
+                />
+              )}
               Smartphone App
             </button>
             <button
@@ -51,31 +97,42 @@ export default function AppShowcase() {
               role="tab"
               aria-selected={activeTab === 'web'}
               aria-controls="view-web"
-              onClick={() => setActiveTab('web')}
-              className={`px-6 py-3 font-bold text-[14px] rounded-lg transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#102C21] ${
+              tabIndex={activeTab === 'web' ? 0 : -1}
+              onClick={() => handleTabChange('web')}
+              onKeyDown={handleKeyDown}
+              className={`relative z-10 px-6 py-3 font-bold text-[14px] rounded-lg transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#102C21] ${
                 activeTab === 'web'
-                  ? 'bg-[#102C21] text-[#F7F5EE] shadow-sm'
+                  ? 'text-[#F7F5EE]'
                   : 'text-[#424844] hover:text-[#102C21]'
               }`}
             >
+              {activeTab === 'web' && (
+                <motion.div
+                  layoutId="activeTabIndicator"
+                  className="absolute inset-0 bg-[#102C21] rounded-lg shadow-sm -z-10"
+                  transition={{ type: 'spring', stiffness: 500, damping: 35 }}
+                />
+              )}
               Web Store Browser
             </button>
           </div>
         </div>
 
-        {/* Main Showcase Container with Natural Shadows & Depth */}
-        <div className="w-full bg-[#102C21] text-[#F7F5EE] rounded-3xl p-7 sm:p-12 lg:p-16 shadow-2xl relative overflow-hidden border border-white/5">
-          <AnimatePresence mode="wait">
+        {/* Main Showcase Container with Natural Shadows, Depth & Stable Dimensions */}
+        <div className="w-full min-h-[540px] bg-[#102C21] text-[#F7F5EE] rounded-3xl p-7 sm:p-12 lg:p-16 shadow-2xl relative overflow-hidden border border-white/5 flex flex-col justify-center">
+          <AnimatePresence mode="wait" custom={direction}>
             {activeTab === 'phone' ? (
               <motion.div
                 key="phone"
                 id="view-phone"
                 role="tabpanel"
                 aria-labelledby="tab-phone"
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={shouldReduceMotion ? false : { opacity: 0, y: -10 }}
-                transition={{ duration: 0.25 }}
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
               >
                 {/* Mock Phone Display with object-contain & stable reserve */}
@@ -204,10 +261,12 @@ export default function AppShowcase() {
                 id="view-web"
                 role="tabpanel"
                 aria-labelledby="tab-web"
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={shouldReduceMotion ? false : { opacity: 0, y: -10 }}
-                transition={{ duration: 0.25 }}
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
               >
                 <div className="lg:col-span-7 space-y-6">

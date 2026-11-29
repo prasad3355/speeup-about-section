@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'react'
-import { useReducedMotion } from 'motion/react'
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -139,27 +139,38 @@ export default function DeliveryJourney() {
                 </span>
               </div>
 
-              {/* Dynamic Status Graphic */}
+              {/* Dynamic Status Graphic with Masked Reveal Scene Transitions */}
               <div className="w-full h-56 rounded bg-[#102C21] p-4 flex flex-col justify-between relative overflow-hidden border border-white/5">
-                <div className="flex items-center justify-between z-10">
-                  <span className="text-[11px] text-[#ECEAE2]/70 uppercase">{step.metricLabel}</span>
-                  <span className="font-[Manrope] font-bold text-lg text-[#C8F45A]">{step.metricVal}</span>
-                </div>
-
-                <div className="flex items-center justify-center my-auto z-10 text-center space-y-1.5">
-                  <div>
-                    <div className="w-14 h-14 rounded-full bg-[#00160e] flex items-center justify-center mx-auto text-[#C8F45A] shadow-md border border-[#C8F45A]/20 mb-2">
-                      <span className="material-symbols-outlined text-[28px]">{step.icon}</span>
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={step.num}
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 12, filter: 'blur(3px)' }}
+                    animate={{ opacity: 1, y: 0, filter: 'none' }}
+                    exit={shouldReduceMotion ? false : { opacity: 0, y: -12, filter: 'blur(3px)' }}
+                    transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                    className="w-full h-full flex flex-col justify-between"
+                  >
+                    <div className="flex items-center justify-between z-10">
+                      <span className="text-[11px] text-[#ECEAE2]/70 uppercase">{step.metricLabel}</span>
+                      <span className="font-[Manrope] font-bold text-lg text-[#C8F45A]">{step.metricVal}</span>
                     </div>
-                    <span className="font-[Manrope] font-bold text-[15px] text-[#F7F5EE] block">{step.title}</span>
-                    <span className="text-[12px] text-[#ECEAE2]/70 block">{step.subtitle}</span>
-                  </div>
-                </div>
 
-                <div className="flex items-center justify-between z-10 text-[10px] uppercase tracking-wider">
-                  <span className="text-[#ECEAE2]/60">POD LOCATION</span>
-                  <span className="text-[#C8F45A] font-bold">GANJAM CENTRAL</span>
-                </div>
+                    <div className="flex items-center justify-center my-auto z-10 text-center space-y-1.5">
+                      <div>
+                        <div className="w-14 h-14 rounded-full bg-[#00160e] flex items-center justify-center mx-auto text-[#C8F45A] shadow-md border border-[#C8F45A]/20 mb-2">
+                          <span className="material-symbols-outlined text-[28px]">{step.icon}</span>
+                        </div>
+                        <span className="font-[Manrope] font-bold text-[15px] text-[#F7F5EE] block">{step.title}</span>
+                        <span className="text-[12px] text-[#ECEAE2]/70 block">{step.subtitle}</span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between z-10 text-[10px] uppercase tracking-wider">
+                      <span className="text-[#ECEAE2]/60">POD LOCATION</span>
+                      <span className="text-[#C8F45A] font-bold">GANJAM CENTRAL</span>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
               </div>
 
               {/* Step Trigger Buttons */}
@@ -183,8 +194,20 @@ export default function DeliveryJourney() {
 
           {/* Right Scrolling Cards with Step Trail */}
           <div className="lg:col-span-7 space-y-4 relative pl-5 sm:pl-7">
-            {/* Route spine line */}
-            <div className="absolute left-1.5 top-5 bottom-5 w-0.5 bg-white/10"></div>
+            {/* Inactive Route spine line */}
+            <div className="absolute left-1.5 top-6 bottom-6 w-0.5 bg-white/10" />
+
+            {/* Active Lime Progress Line */}
+            <motion.div
+              className="absolute left-1.5 top-6 w-0.5 bg-[#C8F45A] shadow-[0_0_8px_#C8F45A] origin-top z-10"
+              animate={{
+                height: `${(activeStep / (steps.length - 1)) * 86}%`,
+              }}
+              transition={{
+                duration: shouldReduceMotion ? 0 : 0.45,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+            />
 
             {steps.map((s, index) => (
               <div
@@ -199,12 +222,18 @@ export default function DeliveryJourney() {
               >
                 {/* Dot marker */}
                 <div
-                  className={`absolute -left-[20px] top-6 w-3 h-3 rounded-full border-2 transition-all duration-300 ${
+                  className={`absolute -left-[20px] top-6 w-3.5 h-3.5 rounded-full border-2 transition-all duration-300 z-20 flex items-center justify-center ${
                     activeStep === index
-                      ? 'bg-[#C8F45A] border-[#C8F45A] shadow-[0_0_8px_#C8F45A]'
+                      ? 'bg-[#C8F45A] border-[#C8F45A] shadow-[0_0_10px_#C8F45A] scale-110'
+                      : index < activeStep
+                      ? 'bg-[#C8F45A] border-[#C8F45A]'
                       : 'bg-[#102C21] border-white/20'
                   }`}
-                ></div>
+                >
+                  {activeStep === index && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#102C21] animate-ping" />
+                  )}
+                </div>
 
                 <div className="flex items-center justify-between mb-1">
                   <span

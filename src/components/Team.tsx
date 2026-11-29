@@ -96,7 +96,7 @@ export default function Team() {
                 <img
                   src={leader.img}
                   alt={leader.name}
-                  className={`w-full h-full object-cover ${leader.imgPosition} transition-transform duration-500 group-hover:scale-102`}
+                  className={`w-full h-full object-cover ${leader.imgPosition} transition-transform duration-600 ease-out group-hover:scale-103`}
                   loading="lazy"
                 />
                 <div className="absolute top-3 left-3">
@@ -151,7 +151,7 @@ export default function Team() {
                     <img
                       src={member.img}
                       alt={member.name}
-                      className={`w-full h-full object-cover ${member.imgPosition} transition-transform duration-500 group-hover:scale-102`}
+                      className={`w-full h-full object-cover ${member.imgPosition} transition-transform duration-600 ease-out group-hover:scale-103`}
                       loading="lazy"
                     />
                   </div>
