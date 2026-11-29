@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #102C21;
+  --color-forest-dark: #0a1f17;
+  --color-lime: #C8F45A;
+  --color-lime-dim: #aeda40;
+  --color-brown: #8A5A36;
+  --color-ivory: #F7F5EE;
+  --color-ivory-dim: #ECEAE2;
+  --font-manrope: 'Manrope', system-ui, sans-serif;
+  --font-dmsans: 'DM Sans', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    font-family: var(--font-dmsans);
+    background: #F7F5EE;
+    color: #102C21;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-manrope);
+  }
+
+  ::selection {
+    background: #C8F45A;
+    color: #102C21;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #F7F5EE;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #102C21;
+    border-radius: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
