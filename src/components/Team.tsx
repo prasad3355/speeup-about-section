@@ -42,7 +42,7 @@ const groundTeam: TeamMember[] = [
     name: 'Gagan Kochiary',
     role: 'Investor & Manager',
     bio: 'Capital allocation, dark store economics, and regional business growth.',
-    img: '/assets/images/team/investor 2.jpg',
+    img: '/assets/images/team/investor-2.jpg',
     imgPosition: 'object-[center_15%]',
   },
   {
